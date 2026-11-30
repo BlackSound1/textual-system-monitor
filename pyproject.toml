@@ -33,8 +33,8 @@ Repository = "https://github.com/BlackSound1/textual-system-monitor"
 
 [dependency-groups]
 dev = [
-    "pytest==8.1.1",
-    "pytest-asyncio==0.23.6",
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
     "pytest-cov>=7.0.0",
     "ruff>=0.15.9",
     "textual-dev==1.8.0",
