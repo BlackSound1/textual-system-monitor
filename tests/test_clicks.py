@@ -15,18 +15,25 @@ from textual_system_monitor.screens.processes_screen import ProcessesScreen
 from .conftest import wait_for_screen
 
 
-async def _transition_to_screen(
+async def _click_to_screen(
+    pilot: Pilot[Any],
+    app: Monitor,
+    screen_type: type[Screen[None]],
+    screen_selector: str,
+) -> None:
+    """Click a pane to navigate to a screen and wait for it to fully compose."""
+    await pilot.click(screen_selector)
+    await wait_for_screen(app, screen_type, pilot)
+
+
+async def _press_to_screen(
     pilot: Pilot[Any],
     app: Monitor,
     screen_type: type[Screen[None]],
     screen_key: str,
-    screen_selector: str | None = None,
 ) -> None:
-    """Navigate to a screen and wait for it to fully compose."""
-    if screen_selector is not None:
-        await pilot.click(screen_selector)
-    else:
-        await pilot.press(screen_key)
+    """Press a key to navigate to a screen and wait for it to fully compose."""
+    await pilot.press(screen_key)
     await wait_for_screen(app, screen_type, pilot)
 
 
@@ -54,9 +61,9 @@ async def test_clicks() -> None:
         # Iterate over each screen
         for screen_selector, screen_type, screen_key in SCREENS:
             # Click on the screen and assert that we are on the correct screen
-            await _transition_to_screen(pilot, app, screen_type, screen_key, screen_selector)
+            await _click_to_screen(pilot, app, screen_type, screen_selector)
             assert type(app.screen) is screen_type
 
             # Press the key to go back to the main screen and assert that we are on the main screen
-            await _transition_to_screen(pilot, app, MainScreen, screen_key)
+            await _press_to_screen(pilot, app, MainScreen, screen_key)
             assert type(app.screen) is MainScreen
