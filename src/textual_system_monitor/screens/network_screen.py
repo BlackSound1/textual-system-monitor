@@ -9,7 +9,7 @@ from textual.screen import Screen
 from textual.timer import Timer
 from textual.widgets import DataTable, Footer, Header
 
-from textual_system_monitor.utilities import NET_INTERVAL, bytes_to_human, get_network_stats, get_palette
+from textual_system_monitor.utilities import NET_INTERVAL, bytes_to_human, get_network_stats, get_palette, guard_watcher
 
 type NetworkStatsType = list[dict[str, str | int]]
 
@@ -40,6 +40,7 @@ class NetworkScreen(Screen[None]):
         """
         self.io = get_network_stats()
 
+    @guard_watcher
     def watch_io(self, old_stats: NetworkStatsType, new_stats: NetworkStatsType) -> None:
         """
         Define what happens when `self.io` changes.

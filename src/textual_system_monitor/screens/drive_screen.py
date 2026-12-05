@@ -10,7 +10,13 @@ from textual.screen import Screen
 from textual.timer import Timer
 from textual.widgets import DataTable, Footer, Header
 
-from textual_system_monitor.utilities import RARE_INTERVAL, bytes_to_human, get_color_formatted_string, get_palette
+from textual_system_monitor.utilities import (
+    RARE_INTERVAL,
+    bytes_to_human,
+    get_color_formatted_string,
+    get_palette,
+    guard_watcher,
+)
 
 
 class DriveScreen(Screen[None]):
@@ -56,6 +62,7 @@ class DriveScreen(Screen[None]):
             for item in disk_partitions()
         )
 
+    @guard_watcher
     def watch_disks(self, disks: list[dict[str, str]]) -> None:
         """
         Define what happens when `self.disks` changes.

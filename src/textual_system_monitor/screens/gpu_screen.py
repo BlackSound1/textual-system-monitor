@@ -9,7 +9,13 @@ from textual.screen import Screen
 from textual.timer import Timer
 from textual.widgets import DataTable, Footer, Header
 
-from textual_system_monitor.utilities import RARE_INTERVAL, convert_adapter_ram, get_gpu_data, get_palette
+from textual_system_monitor.utilities import (
+    RARE_INTERVAL,
+    convert_adapter_ram,
+    get_gpu_data,
+    get_palette,
+    guard_watcher,
+)
 
 
 class GPU_Screen(Screen[None]):
@@ -61,6 +67,7 @@ class GPU_Screen(Screen[None]):
             if gpu_info
         ]
 
+    @guard_watcher
     def watch_gpu_data(self, gpu_data: list[dict[str, str | int]]) -> None:
         """
         Watch `gpu_data` and update the Static Widget with the new information

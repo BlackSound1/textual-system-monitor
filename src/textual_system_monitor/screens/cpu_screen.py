@@ -9,7 +9,13 @@ from textual.screen import Screen
 from textual.timer import Timer
 from textual.widgets import DataTable, Footer, Header, Static
 
-from textual_system_monitor.utilities import COMMON_INTERVAL, get_color_formatted_string, get_cpu_data, get_palette
+from textual_system_monitor.utilities import (
+    COMMON_INTERVAL,
+    get_color_formatted_string,
+    get_cpu_data,
+    get_palette,
+    guard_watcher,
+)
 
 
 class CPU_Screen(Screen[None]):
@@ -40,6 +46,7 @@ class CPU_Screen(Screen[None]):
         """
         self.cpu_data = get_cpu_data()
 
+    @guard_watcher
     def watch_cpu_data(self, cpu_data: dict[str, int | float | list[float] | None]) -> None:
         """
         Watch CPU data and update the CPU Screen with the new information

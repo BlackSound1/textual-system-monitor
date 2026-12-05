@@ -5,7 +5,7 @@ from textual.reactive import reactive
 from textual.timer import Timer
 from textual.widgets import Static
 
-from ..utilities import COMMON_INTERVAL, get_cpu_data, get_palette, update_CPU_static
+from ..utilities import COMMON_INTERVAL, get_cpu_data, get_palette, guard_watcher, update_CPU_static
 
 
 class CPU_Usage(Static):
@@ -23,6 +23,7 @@ class CPU_Usage(Static):
         """
         self.cpu_data = get_cpu_data()
 
+    @guard_watcher
     def watch_cpu_data(self, cpu_data: dict[str, int | float | list[float] | None]) -> None:
         """
         Watch CPU data and update the Static Widget with the new information

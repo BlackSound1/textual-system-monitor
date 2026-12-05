@@ -1,3 +1,6 @@
+from typing import Any
+
+from textual.pilot import Pilot
 from textual.screen import Screen
 
 from textual_system_monitor.app import Monitor
@@ -10,7 +13,15 @@ from textual_system_monitor.screens.mem_screen import MemoryScreen
 from textual_system_monitor.screens.network_screen import NetworkScreen
 from textual_system_monitor.screens.processes_screen import ProcessesScreen
 
+from .conftest import wait_for_screen
+
 type ScreenListType = list[tuple[type[Screen[None]], str]]
+
+
+async def _transition_to_screen(pilot: Pilot[Any], app: Monitor, screen_class: type[Screen[None]], key: str) -> None:
+    """Press a key to navigate to a screen and wait for it to fully compose."""
+    await pilot.press(key)
+    await wait_for_screen(app, screen_class, pilot)
 
 
 async def test_keys_main() -> None:
@@ -33,18 +44,19 @@ async def test_keys_main() -> None:
 
     async with app.run_test() as pilot:
         # Make sure we are on the main screen to begin
-        assert type(app.screen) is MainScreen
+        await wait_for_screen(app, MainScreen, pilot)
 
         # Go through each screen in the SCREENS list
         for screen_class, key in SCREENS:
+            # Make sure we start each iteration from the main screen
+            await wait_for_screen(app, MainScreen, pilot)
+
             # Press the key and assert that we are on the correct screen
-            await pilot.press(key)
-            await pilot.pause()
+            await _transition_to_screen(pilot, app, screen_class, key)
             assert type(app.screen) is screen_class
 
             # Go back to the main screen and assert that we are back there
-            await pilot.press(key)
-            await pilot.pause()
+            await _transition_to_screen(pilot, app, MainScreen, key)
             assert type(app.screen) is MainScreen
 
 
@@ -68,13 +80,11 @@ async def test_keys_relative() -> None:
 
     async with app.run_test() as pilot:
         # Make sure we are on the main screen to begin
-        assert type(app.screen) is MainScreen
+        await wait_for_screen(app, MainScreen, pilot)
 
         # Go through each screen in the SCREENS list
         for screen_class, key in SCREENS:
-            # Press the key and assert that we are on the correct screen
-            await pilot.press(key)
-            await pilot.pause()
+            await _transition_to_screen(pilot, app, screen_class, key)
             assert type(app.screen) is screen_class
 
 
@@ -98,11 +108,9 @@ async def test_keys_relative_reverse() -> None:
 
     async with app.run_test() as pilot:
         # Make sure we are on the main screen to begin
-        assert type(app.screen) is MainScreen
+        await wait_for_screen(app, MainScreen, pilot)
 
         # Iterate through the screens and their corresponding keys
         for screen_class, key in SCREENS:
-            # Press the key and assert that we are on the correct screen
-            await pilot.press(key)
-            await pilot.pause()
+            await _transition_to_screen(pilot, app, screen_class, key)
             assert type(app.screen) is screen_class

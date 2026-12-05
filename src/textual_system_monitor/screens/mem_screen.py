@@ -15,6 +15,7 @@ from textual_system_monitor.utilities import (
     compute_percentage_color,
     get_mem_data,
     get_palette,
+    guard_watcher,
 )
 
 
@@ -50,6 +51,7 @@ class MemoryScreen(Screen[None]):
         """
         self.mem_data = get_mem_data()
 
+    @guard_watcher
     def watch_mem_data(self, data: dict[str, int | float]) -> None:
         """
         Watch for changes in the memory data and update the Widgets accordingly
