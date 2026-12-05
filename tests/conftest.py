@@ -27,31 +27,29 @@ SCREEN_WIDGET_IDS: dict[type[Screen[None]], str] = {
 }
 
 
-async def wait_for_screen(app: Monitor, expected: type[Screen[None]], pilot: Pilot[Any], max_pauses: int = 50) -> None:
+async def wait_for_screen(
+    app: Monitor, expected: type[Screen[None]], pilot: Pilot[Any], max_attempts: int = 100
+) -> None:
     """Poll until app.screen is of the expected type AND fully composed.
 
     Always performs at least one pilot.pause() so that any pending key or click
-    event is processed before checking the screen type. After the expected
-    screen type is detected, waits for a known widget on that screen to become
-    queryable, which guarantees composition is complete.
+    event is processed before checking the screen type. One pause is enough:
+    it waits for the screen's pending messages to be processed.
     """
-    await pilot.pause()
     widget_id = SCREEN_WIDGET_IDS.get(expected)
-    for _ in range(max_pauses):
-        if type(app.screen) is expected:
-            if widget_id is not None:
-                try:
-                    app.screen.query_one(f"#{widget_id}")
-                    # Widget found: screen is composed. Settle for several pauses
-                    # to let any pending async work (timers, watchers) complete.
-                    for _ in range(20):
-                        await pilot.pause()
-                    return
-                except NoMatches:
-                    pass
-            else:
-                for _ in range(20):
-                    await pilot.pause()
-                return
+
+    for _ in range(max_attempts):
         await pilot.pause()
+
+        if type(app.screen) is not expected:
+            continue
+
+        if widget_id is not None:
+            try:
+                app.screen.query_one(f"#{widget_id}")
+            except NoMatches:
+                continue
+
+        return
+
     raise AssertionError(f"Expected screen {expected.__name__}, got {type(app.screen).__name__}")
