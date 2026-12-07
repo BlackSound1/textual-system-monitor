@@ -7,7 +7,13 @@ from textual.reactive import reactive
 from textual.timer import Timer
 from textual.widgets import Static
 
-from textual_system_monitor.utilities import RARE_INTERVAL, convert_adapter_ram, get_gpu_data, get_palette
+from textual_system_monitor.utilities import (
+    RARE_INTERVAL,
+    convert_adapter_ram,
+    get_gpu_data,
+    get_palette,
+    guard_watcher,
+)
 
 
 class GPU_Usage(Static):
@@ -51,6 +57,7 @@ class GPU_Usage(Static):
             if gpu_info
         ]
 
+    @guard_watcher
     def watch_gpu_data(self, gpu_data: list[dict[str, str | int]]) -> None:
         """
         Watch `gpu_data` and update the Static Widget with the new information

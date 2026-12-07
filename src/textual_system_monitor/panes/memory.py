@@ -7,7 +7,14 @@ from textual.reactive import reactive
 from textual.timer import Timer
 from textual.widgets import Static
 
-from ..utilities import COMMON_INTERVAL, bytes_to_human, get_color_formatted_string, get_mem_data, get_palette
+from ..utilities import (
+    COMMON_INTERVAL,
+    bytes_to_human,
+    get_color_formatted_string,
+    get_mem_data,
+    get_palette,
+    guard_watcher,
+)
 
 
 class MemUsage(Static):
@@ -25,6 +32,7 @@ class MemUsage(Static):
         """
         self.mem_data = get_mem_data()
 
+    @guard_watcher
     def watch_mem_data(self, data: dict[str, int | float]) -> None:
         """
         Watch for changes in the memory data and update the Static widget accordingly

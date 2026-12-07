@@ -7,7 +7,7 @@ from textual.reactive import reactive
 from textual.timer import Timer
 from textual.widgets import Static
 
-from ..utilities import NET_INTERVAL, get_network_stats, get_palette, update_network_static
+from ..utilities import NET_INTERVAL, get_network_stats, get_palette, guard_watcher, update_network_static
 
 type NetworkStatsType = list[dict[str, str | int]]
 
@@ -27,6 +27,7 @@ class NetInfo(Static):
         """
         self.io = get_network_stats()
 
+    @guard_watcher
     def watch_io(self, old: NetworkStatsType, new: NetworkStatsType) -> None:
         """
         Define what happens when `self.io` changes.

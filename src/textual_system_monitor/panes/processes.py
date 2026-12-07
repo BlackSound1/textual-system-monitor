@@ -9,7 +9,7 @@ from textual.reactive import reactive
 from textual.timer import Timer
 from textual.widgets import Static
 
-from ..utilities import UNCOMMON_INTERVAL, get_color_formatted_string, get_non_zero_procs, get_palette
+from ..utilities import UNCOMMON_INTERVAL, get_color_formatted_string, get_non_zero_procs, get_palette, guard_watcher
 
 
 class Processes(Static):
@@ -43,6 +43,7 @@ class Processes(Static):
             reverse=True,
         )[:10]
 
+    @guard_watcher
     def watch_processes(self, procs: Iterator[Process]) -> None:
         """
         Define what happens when `self.processes` changes.

@@ -1,8 +1,11 @@
 import sys
-from collections.abc import Iterator
-from typing import Literal, cast
+from collections.abc import Callable, Iterator
+from functools import wraps
+from typing import Any, Literal, cast
 
 from psutil import Process, cpu_count, cpu_percent, net_io_counters, virtual_memory
+from textual.css.query import NoMatches
+from textual.dom import DOMNode, NoScreen
 
 if sys.platform == "win32":
     from wmi import WMI
@@ -46,6 +49,33 @@ AVAILABILITY_MAP = {
 """
 GLOBAL UTILITIES
 """
+
+
+def guard_watcher(watcher: Callable[..., Any]) -> Callable[..., Any]:
+    """
+    Wrap a reactive watcher so it is skipped when its screen is no longer current or its widgets have been pruned.
+
+    Textual timers may fire while a screen is being torn down, before its Unmount event is dispatched. During that
+    window the screen's children can already be removed from the DOM, so widget lookups in watchers would otherwise
+    raise `NoMatches`.
+
+    :param watcher: The reactive watcher to wrap
+    :return: The wrapped watcher
+    """
+
+    @wraps(watcher)
+    def wrapper(self: DOMNode, *args: Any, **kwargs: Any) -> Any:
+        try:
+            if not self.screen.is_current:
+                return None
+        except NoScreen:
+            return None
+        try:
+            return watcher(self, *args, **kwargs)
+        except NoMatches:
+            return None
+
+    return wrapper
 
 
 def bytes_to_human(num_bytes: float, base: int = 1024) -> str:

@@ -16,6 +16,7 @@ from textual_system_monitor.utilities import (
     get_color_formatted_string,
     get_non_zero_procs,
     get_palette,
+    guard_watcher,
 )
 
 
@@ -96,6 +97,7 @@ class ProcessesScreen(Screen[None]):
             sort_button.label = "Sorted" if self.sort else "Unsorted"
             sort_button.variant = "success" if self.sort else "error"
 
+    @guard_watcher
     def watch_processes(self, procs: Iterator[Process] | list[Process]) -> None:
         """
         Define what happens when `self.processes` changes.
