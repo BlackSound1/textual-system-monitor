@@ -8,7 +8,15 @@ Compact, repo-specific notes for agents working on **textual-system-monitor** (`
 - `app.py` defines `Monitor.SCREENS` (name -> screen class) and app-wide bindings; screens navigate with `app.switch_screen('name')`.
 - `screens/` = full-screen views, `panes/` = reusable widgets used by screens/stats, `styles/*.tcss` = CSS (each screen sets its own `CSS_PATH`), `utilities.py` = data collection, formatting, and theme palettes, `gpu_linux.py` = Linux GPU backend.
 - Platform code is guarded by `sys.platform`: WMI on Windows, `pynvml`/DRM/lspci on Linux. Windows is the primary target; keep the guards intact.
-- Python `>=3.12`; `.python-version` pins 3.14. `uv` manages the env and `uv.lock`.
+
+## Tech stack
+
+- Python `>=3.12` (3.14 pinned), `src/` layout, packaged with Hatchling; console script `tsm`.
+- Textual `8.2.3` (pinned) for the TUI, styled with Textual CSS (`.tcss`).
+- `psutil` for system metrics; `wmi` on Windows; `nvidia-ml-py`/`pynvml` on Linux, with an `lspci`/DRM/xrandr fallback via `subprocess`.
+- `uv` for environment, dependency, and lockfile management.
+- Pytest + `pytest-asyncio` + `pytest-cov` for tests; Ruff for linting and formatting; `textual-dev` for the dev console.
+- Just as the preferred command runner (Makefile as fallback); GitHub Actions CI, publishing to PyPI on `v*` tags.
 
 ## Commands (uv-backed; prefer Just over Make)
 
