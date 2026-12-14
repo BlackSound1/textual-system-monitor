@@ -27,7 +27,7 @@ are `async def` without markers.
   an entry there or navigation waits will time out.
 - After a click that changes state (buttons, toggles), `await pilot.pause(0.2)` before asserting.
 - Prefer `query_one(..., expect_type=Widget)` over untyped lookups.
-- Pure unit tests may be synchronous (see the `Test*` classes in `tests/test_gpu.py`);
+- Pure unit tests may be synchronous (see the GPU helper tests in `tests/test_gpu.py`);
   UI and app-level tests are async.
 
 ## Mocking
