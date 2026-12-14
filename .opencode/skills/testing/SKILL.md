@@ -49,6 +49,7 @@ No real GPU, display, or network is needed.
 
 ## Adding a test
 
+- Start from `references/ui-test-template.md` for navigation, widget-state, and mocked-data test skeletons.
 - Put it in the matching `tests/test_<area>.py`; mirror the existing async style
   and Sphinx-style docstrings.
 - If you want a `just test <area>` shortcut, the file must be `tests/test_<area>.py`
