@@ -29,11 +29,11 @@ Compact, repo-specific notes for agents working on **textual-system-monitor** (`
 Just is the preferred command runner; the Makefile has equivalent targets.
 
 - Run: `just run` -> `uv run textual run textual_system_monitor.app:Monitor`. Dev mode: `just run -d` (or `--dev`), with `just console` in another terminal for the Textual console.
-- Test everything: `just test` or `uv run pytest --asyncio-mode=auto tests`.
+- Test everything: `just test` or `uv run pytest tests`.
 - Test a subset: `just test -o keys` (valid: `clicks`, `keys`, `buttons`, `color`, `bytes`, `misc`, `gpu`; `color` maps to `tests/test_percent_color.py`).
-- Single file/test: `uv run pytest --asyncio-mode=auto tests/test_keys.py::test_keys_main`.
+- Single file/test: `uv run pytest tests/test_keys.py::test_keys_main`.
 - Lint: `just lint` (`uv run ruff check`); autofix `just lint -f`; format `just format` (`uv run ruff format`).
-- Coverage: `just cov` (`uv run pytest --asyncio-mode=auto tests --cov=. --cov-branch`).
+- Coverage: `just cov` (`uv run pytest tests --cov=. --cov-branch`).
 - List commands: `just` or `just --list`; per-command usage: `just --usage <COMMAND>`.
 - No typechecker is configured; verification is Ruff + Pytest only.
 
@@ -48,7 +48,7 @@ Makefile targets that differ from the Just equivalents (use these only if Just i
 
 ## Testing notes
 
-- `--asyncio-mode=auto` is required: tests are plain `async def` without markers and `pytest.ini` does not set the mode.
+- `pytest.ini` sets `asyncio_mode = auto`: tests are plain `async def` without markers, so don't switch to strict mode.
 - UI tests use `app.run_test()` with Textual's `Pilot`. `tests/conftest.py::wait_for_screen` polls until the target screen is both active and composed (tracked via a unique widget id per screen) - use it instead of bare `pilot.pause()` when navigating.
 - Known flakiness: `NoMatches: No nodes match...` failures are a rendering race condition; rerun before treating them as regressions.
 - GPU tests mock `get_gpu_data` / `sys.platform`, so they need no real GPU or display.
@@ -56,7 +56,7 @@ Makefile targets that differ from the Just equivalents (use these only if Just i
 
 ## Conventions and gotchas
 
-- CI (`.github/workflows/system-monitor.yml`) runs `uv run ruff check`, then `uv run pytest --asyncio-mode=auto tests`, on the `.python-version` interpreter.
+- CI (`.github/workflows/system-monitor.yml`) runs `uv run ruff check`, then `uv run pytest tests`, on the `.python-version` interpreter.
 - `pyproject.toml` holds the version; bump with `just bump major|minor|patch`, tag with `just tag vX.Y.Z` (tag push triggers PyPI publish). Make equivalents: `make bump level=...`, `make tag git_tag=...`.
 - `Monitor.CONTEXT["kb_size"]` is the app-wide 1000/1024 byte base, toggled at runtime with `/`.
 - Functions use Sphinx-style docstrings (`:param:` / `:return:`), even though Ruff's docstring rules are not enabled.

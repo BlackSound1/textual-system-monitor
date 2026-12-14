@@ -8,8 +8,6 @@ else
 	VENV_CMD := "source venv/bin/activate"
 endif
 
-PYTEST_ARGS := "--asyncio-mode=auto"
-
 
 .PHONY: install
 install:  ## Install dependencies to a virtual env, if not using UV
@@ -46,7 +44,7 @@ run-dev:  ## Run app in dev mode
 .PHONY: test
 test:  ## Use Pytest to test the whole app
 	@echo ""
-	@uv run pytest $(PYTEST_ARGS) tests
+	@uv run pytest tests
 
 
 .PHONY: test-%
@@ -58,13 +56,13 @@ test-%:  ## Use Pytest to test parts of the app (clicks, keys, buttons, color, b
 		exit 1; \
 	fi; \
 	echo ""; \
-	uv run pytest $(PYTEST_ARGS) $(if $(filter test-color, $@), tests/test_percent_color.py, tests/test_$(subst test-,,$@).py)
+	uv run pytest $(if $(filter test-color, $@), tests/test_percent_color.py, tests/test_$(subst test-,,$@).py)
 
 
 .PHONY: cov
 cov:  ## Use Pytest to generate code coverage
 	@echo ""
-	@uv run pytest --asyncio-mode=auto tests --cov=. --cov-branch
+	@uv run pytest tests --cov=. --cov-branch
 
 
 .PHONY: lint

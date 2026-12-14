@@ -127,4 +127,4 @@ Windows-only branches.
 - [ ] `query_one(..., expect_type=...)` instead of untyped lookups
 - [ ] patch at the use site (`...panes.gpu.get_gpu_data`, `sys.platform`)
 - [ ] new screen added to `SCREEN_WIDGET_IDS` in `conftest.py`
-- [ ] run `uv run pytest --asyncio-mode=auto tests/test_<area>.py`, then the full suite
+- [ ] run `uv run pytest tests/test_<area>.py`, then the full suite

@@ -7,14 +7,14 @@ description: Run, write, and debug tests for textual-system-monitor. Use when ru
 
 ## Commands
 
-- Whole suite: `just test` (or `uv run pytest --asyncio-mode=auto tests`)
+- Whole suite: `just test` (or `uv run pytest tests`)
 - One area: `just test -o keys` -> `tests/test_keys.py`; `just test -o color` ->
   `tests/test_percent_color.py`. Valid areas: clicks, keys, buttons, color, bytes, misc, gpu.
-- One test: `uv run pytest --asyncio-mode=auto tests/test_keys.py::test_keys_main`
+- One test: `uv run pytest tests/test_keys.py::test_keys_main`
 - Coverage: `just cov` (slow; branch coverage)
 
-Always keep `--asyncio-mode=auto`. `pytest.ini` does not set it, and most tests
-are `async def` without markers.
+`pytest.ini` sets `asyncio_mode = auto`, which most tests rely on: they are
+`async def` without markers. Don't override it with strict mode.
 
 ## House style
 
