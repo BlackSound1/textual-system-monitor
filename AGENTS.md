@@ -30,7 +30,7 @@ Just is the preferred command runner; the Makefile has equivalent targets.
 
 - Run: `just run` -> `uv run textual run textual_system_monitor.app:Monitor`. Dev mode: `just run -d` (or `--dev`), with `just console` in another terminal for the Textual console.
 - Test everything: `just test` or `uv run pytest --asyncio-mode=auto tests`.
-- Test a subset: `just test keys` (valid: `clicks`, `keys`, `buttons`, `color`, `bytes`, `misc`; `color` maps to `tests/test_percent_color.py`).
+- Test a subset: `just test -o keys` (valid: `clicks`, `keys`, `buttons`, `color`, `bytes`, `misc`, `gpu`; `color` maps to `tests/test_percent_color.py`).
 - Single file/test: `uv run pytest --asyncio-mode=auto tests/test_keys.py::test_keys_main`.
 - Lint: `just lint` (`uv run ruff check`); autofix `just lint -f`; format `just format` (`uv run ruff format`).
 - Coverage: `just cov` (`uv run pytest --asyncio-mode=auto tests --cov=. --cov-branch`).
@@ -43,7 +43,7 @@ Makefile targets that differ from the Just equivalents (use these only if Just i
 - `make install-dev` = `just install -d`
 - `make lint-fix` = `just lint -f`
 - `make show-src` / `make show-tests` = `just show src` / `just show tests`
-- `make test-keys` (any `make test-<name>`) = `just test keys`
+- `make test-keys` (any `make test-<name>`) = `just test -o keys`
 - `make help` = `just --list`
 
 ## Testing notes

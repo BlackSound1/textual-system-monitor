@@ -8,8 +8,8 @@ description: Run, write, and debug tests for textual-system-monitor. Use when ru
 ## Commands
 
 - Whole suite: `just test` (or `uv run pytest --asyncio-mode=auto tests`)
-- One area: `just test keys` -> `tests/test_keys.py`; `just test color` ->
-  `tests/test_percent_color.py`. Valid areas: clicks, keys, buttons, color, bytes, misc.
+- One area: `just test -o keys` -> `tests/test_keys.py`; `just test -o color` ->
+  `tests/test_percent_color.py`. Valid areas: clicks, keys, buttons, color, bytes, misc, gpu.
 - One test: `uv run pytest --asyncio-mode=auto tests/test_keys.py::test_keys_main`
 - Coverage: `just cov` (slow; branch coverage)
 
@@ -52,5 +52,5 @@ No real GPU, display, or network is needed.
 - Start from `references/ui-test-template.md` for navigation, widget-state, and mocked-data test skeletons.
 - Put it in the matching `tests/test_<area>.py`; mirror the existing async style
   and Sphinx-style docstrings.
-- If you want a `just test <area>` shortcut, the file must be `tests/test_<area>.py`
+- If you want a `just test -o <area>` shortcut, the file must be `tests/test_<area>.py`
   (the Makefile shortcut additionally requires the area in its hardcoded list).

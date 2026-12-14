@@ -50,8 +50,8 @@ test:  ## Use Pytest to test the whole app
 
 
 .PHONY: test-%
-test-%:  ## Use Pytest to test parts of the app (clicks, keys, buttons, color, bytes, misc)
-	@valid_targets="clicks keys buttons color bytes misc"; \
+test-%:  ## Use Pytest to test parts of the app (clicks, keys, buttons, color, bytes, misc, gpu)
+	@valid_targets="clicks keys buttons color bytes misc gpu"; \
 	target=$(subst test-,,$@); \
 	if ! echo "$$valid_targets" | grep -q "$$target"; then \
 		echo "Error: Invalid test target '$$target'. Valid options: $$valid_targets"; \

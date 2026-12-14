@@ -20,7 +20,7 @@ run dev='':
 
 # Use Pytest to test the app, either wholly, or a subset of it
 [group('testing')]
-[arg("only", long, short='o', pattern='clicks|keys|buttons|color|bytes|misc|', help='Test the app')]
+[arg("only", long, short='o', pattern='clicks|keys|buttons|color|bytes|misc|gpu|', help='Test the app')]
 test only='':
     @echo ""
     uv run pytest {{PYTEST_ARGS}} {{ 
