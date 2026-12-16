@@ -8,8 +8,6 @@ VENV_CMD := if os() == "windows" {
     "source venv/bin/activate"
 }
 
-PYTEST_ARGS := "--asyncio-mode=auto"
-
 # Run app. Use -d for dev mode
 [group('run')]
 [group('dev')]
@@ -20,10 +18,10 @@ run dev='':
 
 # Use Pytest to test the app, either wholly, or a subset of it
 [group('testing')]
-[arg("only", long, short='o', pattern='clicks|keys|buttons|color|bytes|misc|', help='Test the app')]
+[arg("only", long, short='o', pattern='clicks|keys|buttons|color|bytes|misc|gpu|', help='Test the app')]
 test only='':
     @echo ""
-    uv run pytest {{PYTEST_ARGS}} {{ 
+    uv run pytest {{ 
         if only == "color" { "tests/test_percent_color.py" }
         else if only != "" { "tests/test_" + only + ".py" }
         else { "tests" }
@@ -34,7 +32,7 @@ test only='':
 [group('testing')]
 cov:
     @echo ""
-    @uv run pytest {{PYTEST_ARGS}} tests --cov=. --cov-branch
+    @uv run pytest tests --cov=. --cov-branch
 
 
 # Launch the Textual console. Used in debugging
